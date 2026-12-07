@@ -281,6 +281,20 @@
                   setRowLink('d-galeri', result.data.galeri, 'Klik untuk melihat Galeri Foto');
                   setRowLink('d-sertikemenhaj', result.data.sertikemenhaj, 'Klik untuk melihat Sertifikat Kemenhaj');
 
+                  // Cek apakah jenis dokumen mengandung kata "tugas" (case-insensitive)
+                  const jenisDok = (result.data.jenis_dokumen || '').toString().toLowerCase();
+                  const isTugas = jenisDok.includes('tugas');
+
+                  const labelTanggal = document.getElementById('d-tanggal')?.closest('tr')?.querySelector('th');
+                  const labelUntuk = document.getElementById('d-untuk')?.closest('tr')?.querySelector('th');
+
+                  if (labelTanggal) {
+                     labelTanggal.textContent = isTugas ? 'Tanggal Acara' : 'Tanggal';
+                  }
+                  if (labelUntuk) {
+                     labelUntuk.textContent = isTugas ? 'Untuk' : 'Ditujukan Kepada';
+                  }
+
                   // Tampilkan konten
                   contentEl.style.display = 'block';
                } else {
