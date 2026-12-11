@@ -35,6 +35,11 @@ btn.addEventListener('click', (e) => {
       .then(res => res.json())
       .then(data => {
         outputer(data);
+      })
+      .catch(err => {
+        console.error('Error fetch:', err);
+        hideLoading();
+        content.innerHTML = '<p class="text-center">Gagal mengambil data. Silakan coba lagi.</p>';
       });
   }
 });
@@ -45,21 +50,18 @@ const content = document.querySelector("#textOutput");
 
 // showing loading
 function displayLoading() {
-  results.innerHTML = '<div id="loading"></div>';
-  const loader = document.querySelector("#loading");
-  loader.classList.add("display");
+  results.innerHTML = `
+    <div class="loading-wrapper">
+      <div id="loading" class="display"></div>
+      <p class="loading-text">Sedang mengambil data...</p>
+    </div>
+  `;
   content.classList.remove("display");
-  // to stop loading after some time
-  // setTimeout(() => {
-  //   loader.classList.remove("display");
-  //   content.classList.add("display");
-  // }, 5000);
+  content.innerHTML = ''; // bersihkan hasil sebelumnya
 }
 
 // hiding loading 
 function hideLoading() {
-  const loader = document.querySelector("#loading");
-  loader.classList.remove("display");
   results.innerHTML = '';
   content.classList.add("display");
 }
@@ -99,7 +101,7 @@ function outputer(vals) {
       <div></div>
       <div class="invoice-head-middle-right text-end">
         <p>
-          <spanf class="text-bold">Invoice No: </span>${invoice}
+          <span class="text-bold">Invoice No: </span>${invoice}
         </p>
       </div>
     </div>

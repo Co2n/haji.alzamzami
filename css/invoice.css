@@ -171,19 +171,43 @@ body{
     margin-top: 20px;
 }
 
+.loading-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 0;
+}
+
 #loading {
     width: 2rem;
     height: 2rem;
     border: 5px solid #f3f3f3;
     border-top: 6px solid #9c41f2;
     border-radius: 100%;
-    margin: auto;
     visibility: hidden;
     animation: spin 1s infinite linear;
- }
- #loading.display {
+}
+
+#loading.display {
     visibility: visible;
- }
+}
+
+.loading-text {
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
  #textOutput {
     visibility: hidden;
  }
